@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- All SkillSwap rules (booking, cancelling, completing, rating, creating offers) are pure functions in `src/lib/skillswap/logic.ts` that take the state and `now`; pages call them through `run()` from `src/lib/skillswap/store.tsx`. Why: one place for the rules, testable in `src/test/skillswap-logic.test.ts`.
+- Wallet balances are never stored: `balanceOf` sums the member's transactions. Why: the balance must always match the ledger.
+- Demo data is built in `src/lib/skillswap/seed.ts` by running the same logic functions with earlier timestamps. Why: seeded wallets, slots and bookings stay consistent.
+- No backend: state lives in browser localStorage and is read in an effect, so pages render a loading state until it arrives. Why: the brief forbids a backend and login; SSR has no localStorage.
